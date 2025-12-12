@@ -1,0 +1,177 @@
+/* Custom CSS for Lekhashree Y C's Portfolio */
+
+/* --- General Styling --- */
+:root {
+    --primary-color: #007bff; /* Bootstrap primary blue */
+    --secondary-bg: #f8f9fa; /* Light grey */
+    --text-color: #333;
+    --dark-bg: #212529; /* Dark grey */
+    --light-bg: #fff;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    color: var(--text-color);
+    scroll-behavior: smooth; /* Smooth scrolling */
+}
+
+/* Light Mode (Default) */
+body[data-bs-theme="light"] {
+    --bg-color: var(--light-bg);
+    --text-color: #333;
+    --section-bg: var(--light-bg);
+    --card-bg: var(--light-bg);
+    --nav-bg: rgba(255, 255, 255, 0.9);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+/* Dark Mode */
+body[data-bs-theme="dark"] {
+    --bg-color: var(--dark-bg);
+    --text-color: #e9ecef;
+    --section-bg: #2c3034;
+    --card-bg: #343a40;
+    --nav-bg: rgba(33, 37, 41, 0.9);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+/* Apply Dark Mode specifics to Bootstrap components */
+body[data-bs-theme="dark"] .bg-light {
+    background-color: var(--section-bg) !important;
+}
+
+body[data-bs-theme="dark"] .navbar {
+    background-color: var(--nav-bg) !important;
+    border-bottom: 1px solid #495057;
+}
+
+body[data-bs-theme="dark"] .navbar-brand,
+body[data-bs-theme="dark"] .nav-link {
+    color: var(--text-color) !important;
+}
+
+body[data-bs-theme="dark"] .card {
+    background-color: var(--card-bg) !important;
+    color: var(--text-color);
+    border: 1px solid #495057;
+}
+
+body[data-bs-theme="dark"] .form-control {
+    background-color: #495057;
+    border: 1px solid #6c757d;
+    color: var(--text-color);
+}
+body[data-bs-theme="dark"] .form-control::placeholder {
+    color: #ced4da;
+}
+
+/* --- Navigation Bar --- */
+#mainNav {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    background-color: rgba(33, 37, 41, 0.9); /* Default Dark Nav */
+    transition: background-color 0.3s ease;
+    border-bottom: none;
+}
+#mainNav .nav-link {
+    color: #fff;
+    transition: color 0.3s ease;
+}
+#mainNav .nav-link:hover {
+    color: var(--primary-color);
+}
+
+/* Adjustments for sticky nav in light mode (overridden by dark mode css) */
+body[data-bs-theme="light"] #mainNav {
+    background-color: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+body[data-bs-theme="light"] #mainNav .nav-link,
+body[data-bs-theme="light"] #mainNav .navbar-brand {
+    color: #333;
+}
+
+
+/* --- Theme Toggle Button --- */
+.theme-toggle-btn {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    z-index: 1050; /* Above navbar */
+}
+
+
+/* --- Home Section (Hero) --- */
+#home {
+    min-height: 100vh;
+    padding-top: 56px; /* Adjust for fixed navbar height */
+    text-align: center;
+}
+body[data-bs-theme="light"] #home {
+    background-color: #eaf0f6; /* Very light subtle background */
+}
+
+/* --- About Section --- */
+.profile-img {
+    max-width: 250px;
+    height: 250px; /* Enforce height for consistent circle */
+    object-fit: cover; /* Ensures image fills the circle without distortion */
+    border: 5px solid var(--primary-color);
+}
+
+
+/* --- Projects Section - Fixing Gaps --- */
+.project-card {
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    border-radius: 0.75rem;
+    overflow: hidden;
+    position: relative; 
+    height: 100%; /* Important for card height uniformity */
+}
+
+.project-card .card-body {
+    /* Set a minimum height for the card body, but allow content to push it */
+    min-height: 220px; 
+    /* The d-flex, flex-column, and flex-grow-1 classes in HTML handle the vertical spacing */
+}
+
+.project-card:hover {
+    transform: translateY(-10px); /* Lift effect */
+    box-shadow: 0 1rem 3rem rgba(0,0,0,.175) !important;
+}
+
+.project-card .card-img-top {
+    object-fit: cover;
+    height: 200px;
+}
+
+/* --- Custom Scroll Animations --- */
+
+/* Utility class to hide elements until they are in view */
+.animate-slide-up,
+.animate-fade-in {
+    opacity: 0;
+    transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.animate-slide-up {
+    transform: translateY(20px);
+}
+
+/* Class added by JS when element is in view */
+.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Set initial state for elements that should animate immediately (e.g., Home section) */
+.hero .animate-fade-in {
+    opacity: 1;
+}
+.hero .animate-slide-up {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.2s;
+}
